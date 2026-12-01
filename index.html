@@ -142,6 +142,32 @@ ol.passos p{color:var(--suave);margin:0;font-size:.97rem}
 .cidades{list-style:none;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.5rem}
 .cidades li{background:var(--destaque);border:1px solid var(--linha);border-radius:999px;padding:.4rem 1.05rem;font-size:.95rem;font-weight:600}
 .nota{color:var(--suave);font-size:.93rem}
+.mais{color:var(--texto);font-weight:700;text-decoration:none;border-bottom:2px solid currentColor;white-space:nowrap}
+.mais:hover{opacity:.7}
+.loja{display:grid;grid-template-columns:1.35fr 1fr;gap:2rem;align-items:center;margin-top:.5rem}
+.fotos{display:grid;grid-template-columns:1.5fr 1fr;gap:.8rem;align-items:end}
+.fotos figure{margin:0;position:relative;border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);transition:transform .45s,box-shadow .45s}
+.fotos img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .5s,transform .6s}
+.fotos .f-frente img{aspect-ratio:4/3.4}
+.fotos .f-costas img{aspect-ratio:3/4.3}
+.fotos figure:hover img,.fotos[data-lado=frente] .f-frente img,.fotos[data-lado=costas] .f-costas img{filter:none}
+.fotos figure:hover img{transform:scale(1.03)}
+.fotos[data-lado=frente] .f-frente,.fotos[data-lado=costas] .f-costas{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(0,0,0,.55)}
+.fotos figcaption{position:absolute;left:.7rem;bottom:.6rem;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px}
+.compra h3{font-size:1.45rem;margin:.9rem 0 .2rem;letter-spacing:-.01em}
+.preco{font-size:2rem;font-weight:800;margin:.1rem 0 .6rem;letter-spacing:-.02em}
+.preco small{display:block;font-size:.8rem;font-weight:600;color:var(--suave);letter-spacing:0}
+.lado,.tams{display:flex;flex-wrap:wrap;gap:.45rem;border:0;padding:0;margin:0}
+.tams{margin:.9rem 0 1.1rem}
+.tams legend{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-bottom:.45rem}
+.lado input,.tams input{position:absolute;opacity:0;pointer-events:none}
+.lado span,.tams span{display:inline-block;min-width:2.8rem;text-align:center;padding:.45rem .8rem;border:1px solid var(--linha);border-radius:999px;font-weight:700;font-size:.92rem;cursor:pointer;transition:border-color .2s,background .2s}
+.lado label:hover span,.tams label:hover span{border-color:var(--texto)}
+.lado input:checked+span,.tams input:checked+span{background:var(--marca);color:var(--marca-texto);border-color:var(--marca)}
+.lado input:focus-visible+span,.tams input:focus-visible+span{outline:3px solid var(--texto);outline-offset:2px}
+.compra .btn{font-size:1.08rem;padding:1rem 1.8rem}
+.compra .nota{margin-top:.8rem}
+@media (max-width:760px){.loja{grid-template-columns:1fr}}
 
 /* Rodapé padrão */
 footer{border-top:1px solid var(--linha);background:var(--destaque)}
@@ -207,6 +233,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
         <li><a href="#procura">Contratante</a></li>
         <li><a href="#proposito">Propósito</a></li>
         <li><a href="#cadastro">Cadastro</a></li>
+        <li><a href="https://procuromusicos.github.io/blog/">Blog</a></li>
       </ul>
     </nav>
   </div>
@@ -276,7 +303,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     <div class="wrap">
       <span class="eyebrow reveal">Bastidores</span>
       <h2 id="t-bast" class="reveal d1">Como uma banda de gig funciona nos EUA</h2>
-      <p class="sub reveal d1">O Evan (FoolishFrankie) mostra os bastidores das bandas de casamento e a correria de agenda.</p>
+      <p class="sub reveal d1">O saxofonista Evan (FoolishFrankie) mostra por que banda de casamento quase nunca ensaia: uma lista grande de músicos, um produtor que monta a formação de cada data, um repertório que todo mundo sabe e muita conversa antes da festa. É quase o desenho de uma cooperativa. <a class="mais" href="https://procuromusicos.github.io/blog/2026/12/por-que-banda-de-casamento-nao-ensaia/">Leia mais no blog</a></p>
       <div class="video reveal d1">
         <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/eKCZjfZpV7Y?cc_load_policy=1&cc_lang_pref=pt-BR&hl=pt-BR" title="Why wedding bands don't need to rehearse (FoolishFrankie)" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
@@ -331,8 +358,35 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     <div class="wrap">
       <span class="eyebrow reveal">Apoie</span>
       <h2 id="t-apoie" class="reveal d1">Vista a camiseta</h2>
-      <p class="sub reveal d1">Camiseta preta com <strong>procuro MÚSICOS</strong> bem grande na frente, e nas costas um QR code que leva ao seu perfil. Em breve na loja, com tamanhos e preço médio. Também pensamos em caneca.</p>
-      <p class="nota reveal d1">Quer uma? <a href="#cadastro" data-tipo="contratante" data-evento="Camiseta">Deixe seu contato</a> que a gente avisa quando a loja abrir.</p>
+      <p class="sub reveal d1">Preta, com <strong>procuro MÚSICOS</strong> bem grande na frente. Nas costas, um QR code que leva ao seu perfil na cooperativa. Quem vê no show já sabe onde te achar.</p>
+      <div class="loja reveal d1">
+        <div class="fotos" data-lado="frente">
+          <figure class="f-frente"><img loading="lazy" src="img/camiseta-frente.jpg" width="1000" height="666" alt="Pessoa vestindo a camiseta preta com procuro MÚSICOS escrito em branco no peito"><figcaption>Frente</figcaption></figure>
+          <figure class="f-costas"><img loading="lazy" src="img/camiseta-costas.jpg" width="1000" height="1500" alt="Pessoa de costas vestindo a camiseta preta com QR code e procuromusicos.org"><figcaption>Costas</figcaption></figure>
+        </div>
+        <div class="compra">
+          <div class="lado" role="radiogroup" aria-label="Ver lado">
+            <label><input type="radio" name="lado" value="frente" checked><span>Frente</span></label>
+            <label><input type="radio" name="lado" value="costas"><span>Costas</span></label>
+          </div>
+          <h3>Camiseta procuro MÚSICOS</h3>
+          <p class="preco">R$ 69,90 <small>pré-venda · valor estimado</small></p>
+          <ul class="pontos">
+            <li>Preta, estampa branca, frente e costas.</li>
+            <li>QR code nas costas leva ao seu perfil.</li>
+            <li>Ajuda a cooperativa a sair do papel.</li>
+          </ul>
+          <fieldset class="tams"><legend>Tamanho</legend>
+            <label><input type="radio" name="tam" value="P"><span>P</span></label>
+            <label><input type="radio" name="tam" value="M"><span>M</span></label>
+            <label><input type="radio" name="tam" value="G"><span>G</span></label>
+            <label><input type="radio" name="tam" value="GG"><span>GG</span></label>
+            <label><input type="radio" name="tam" value="XG"><span>XG</span></label>
+          </fieldset>
+          <a class="btn reservar" href="#cadastro" data-tipo="contratante" data-evento="Camiseta" data-msg="Quero reservar a camiseta procuro MÚSICOS."><span>Reservar a minha</span></a>
+          <p class="nota">Reservar não cobra nada. A gente confirma o preço e avisa quando abrir a produção.</p>
+        </div>
+      </div>
     </div>
   </section>
   <section id="cadastro" aria-labelledby="t-cad">
@@ -393,6 +447,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     <div>
       <h4>Acompanhe</h4>
       <ul>
+        <li><a href="https://procuromusicos.github.io/blog/">Blog de pesquisa</a></li>
         <li>Instagram · em breve</li>
         <li>Facebook · em breve</li>
         <li>YouTube · em breve</li>
@@ -440,7 +495,16 @@ var FORM_URL='';
     var a=e.target.closest('a[data-tipo]'); if(!a) return;
     modo(a.dataset.tipo);
     if(a.dataset.evento){ f.elements.evento.value=a.dataset.evento; }
+    if(a.dataset.msg){ f.elements.mensagem.value=a.dataset.msg; }
   });
+  var loja=document.querySelector('.loja');
+  if(loja){
+    var res=loja.querySelector('.reservar');
+    loja.addEventListener('change',function(e){
+      if(e.target.name==='tam') res.dataset.msg='Quero reservar a camiseta procuro MÚSICOS, tamanho '+e.target.value+'.';
+      if(e.target.name==='lado') loja.querySelector('.fotos').dataset.lado=e.target.value;
+    });
+  }
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var obrig=['nome','cidade','contato'];
