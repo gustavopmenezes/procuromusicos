@@ -2,8 +2,8 @@
  * procuromusicos.org: recebe o formulário do site, grava na planilha e avisa por e-mail.
  *
  * Como instalar (uma vez, ~2 min, logado como agnos.techs@gmail.com):
- * 1. Abra a planilha "procuromusicos - cadastros" no Google Drive.
- * 2. Extensões > Apps Script. Apague o que tiver e cole este arquivo inteiro. Salve.
+ * 1. Abra https://script.google.com e crie um projeto novo (ou Extensões > Apps Script na planilha).
+ * 2. Apague o que tiver e cole este arquivo inteiro. Salve.
  * 3. Implantar > Nova implantação > tipo "App da Web".
  *    Executar como: Eu. Quem pode acessar: Qualquer pessoa. Implantar.
  * 4. Autorize (o Google vai avisar que o app não é verificado: Avançado > Acessar).
@@ -11,6 +11,7 @@
  */
 
 const AVISAR = 'agnos.techs@gmail.com';
+const PLANILHA_ID = '1Laj2WIuGrVZXbg8qMU80cNOS0WUJ0DzlIuuougRegbM'; // procuromusicos - cadastros
 const CAMPOS = ['quando', 'tipo', 'nome', 'cidade', 'contato', 'instrumentos', 'estilos',
   'formacao', 'link', 'evento', 'data', 'orcamento', 'mensagem'];
 
@@ -21,7 +22,7 @@ function doPost(e) {
     const p = (e && e.parameter) || {};
     if (p.site_url) return resposta(); // campo-armadilha contra robô: humano não preenche
 
-    const planilha = SpreadsheetApp.getActiveSpreadsheet();
+    const planilha = SpreadsheetApp.openById(PLANILHA_ID);
     const aba = planilha.getSheets()[0];
     const linha = CAMPOS.map(function (c) {
       return c === 'quando' ? new Date() : limpar(p[c]);
