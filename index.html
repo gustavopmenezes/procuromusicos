@@ -159,6 +159,25 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
 .js .reveal.in,.js .reveal-l.in{opacity:1;transform:none}
 .reveal.d1,.reveal-l.d1{transition-delay:.08s}.reveal.d2,.reveal-l.d2{transition-delay:.16s}.reveal.d3,.reveal-l.d3{transition-delay:.24s}.reveal.d4,.reveal-l.d4{transition-delay:.32s}
 
+.form{background:var(--surface);border:1px solid var(--linha);border-radius:var(--raio);padding:1.4rem;box-shadow:var(--sombra);max-width:52rem}
+.abas{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.abas label{cursor:pointer}
+.abas input{position:absolute;opacity:0;pointer-events:none}
+.abas span{display:inline-block;padding:.65rem 1.15rem;border:1px solid var(--linha);border-radius:999px;font-weight:700}
+.abas input:checked+span{background:var(--marca);color:var(--marca-texto);border-color:var(--marca)}
+.abas input:focus-visible+span{outline:3px solid var(--texto);outline-offset:3px}
+.campos,.campos fieldset{display:grid;gap:.9rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}
+.campos fieldset{border:0;padding:0;margin:0;grid-column:1/-1}
+.campos fieldset[hidden]{display:none}
+.campos label{display:grid;gap:.3rem;font-size:.92rem;font-weight:600}
+.campos .larga{grid-column:1/-1}
+.campos input,.campos select,.campos textarea{font:inherit;font-weight:400;color:var(--texto);background:var(--bg);border:1px solid var(--linha);border-radius:10px;padding:.65rem .75rem;width:100%}
+.campos input:focus,.campos select:focus,.campos textarea:focus{outline:2px solid var(--texto);outline-offset:1px}
+.campos .check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.campos .check input{width:auto;margin-top:.25rem}
+.armadilha{position:absolute;left:-9999px}
+.form .btn{margin-top:1.1rem;border:0;cursor:pointer;font:inherit;font-weight:700}
+.aviso{margin:.8rem 0 0;font-weight:600}
 @media (max-width:860px){.foot{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.sou{grid-template-columns:1fr}.split{grid-template-columns:1fr;gap:1.75rem}.split .im{order:-1}.split .im img{aspect-ratio:16/10;max-height:340px}}
 @media (max-width:560px){.foot{grid-template-columns:1fr}}
@@ -187,7 +206,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
         <li><a href="#musico">Músico</a></li>
         <li><a href="#procura">Contratante</a></li>
         <li><a href="#proposito">Propósito</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="#cadastro">Cadastro</a></li>
       </ul>
     </nav>
   </div>
@@ -233,7 +252,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
                 <li>Morar ou tocar na região.</li>
                 <li>Mandar nome, cidade, instrumento e um link de vídeo ou áudio. Maiores de 18 anos.</li>
               </ul>
-              <p style="margin-top:.9rem"><a class="btn" href="#contato"><span>Quero entrar</span></a></p>
+              <p style="margin-top:.9rem"><a class="btn" href="#cadastro" data-tipo="musico"><span>Quero entrar</span></a></p>
             </div>
           </div>
         </div>
@@ -268,14 +287,14 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
   <section id="procura" aria-labelledby="t-procura">
     <div class="wrap">
       <a class="eyebrow reveal" href="#procura">Para quem contrata:</a>
-      <h2 id="t-procura" class="reveal d1"><a href="#contato">Diga pra nós o que você procura →</a></h2>
+      <h2 id="t-procura" class="reveal d1"><a href="#cadastro" data-tipo="contratante">Diga pra nós o que você procura →</a></h2>
       <p class="sub reveal d1">Tem um bar, uma festa, um evento, uma data? Diga para o mundo que a sua demanda existe. Conta pra gente, que os músicos da região vão querer saber.</p>
       <div class="cats">
-        <a class="cat reveal-l" href="#contato"><img loading="lazy" src="https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=600&q=65&auto=format&fit=crop" alt=""><div class="t"><h3>Bar e restaurante</h3><p>Música na semana ou no fim de semana.</p></div></a>
-        <a class="cat reveal-l d1" href="#contato"><img loading="lazy" src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=600&q=65&auto=format&fit=crop" alt=""><div class="t"><h3>Casamento, festa e aniversário</h3><p>Cerimônia, recepção, comemoração.</p></div></a>
-        <a class="cat reveal-l d2" href="#contato"><img loading="lazy" src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600&q=65&auto=format&fit=crop" alt=""><div class="t"><h3>Empresa e evento</h3><p>Lançamento, confraternização, inauguração.</p></div></a>
-        <a class="cat reveal-l d3" href="#contato"><img loading="lazy" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=65&auto=format&fit=crop" alt=""><div class="t"><h3>Teatro e cultura</h3><p>Espetáculo, sarau, projeto cultural.</p></div></a>
-        <a class="cat reveal-l d4" href="#contato"><img loading="lazy" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=65&auto=format&fit=crop" alt=""><div class="t"><h3>Praça, rua e feira</h3><p>Música aberta ao público.</p></div></a>
+        <a class="cat reveal-l" href="#cadastro" data-tipo="contratante" data-evento="Bar e restaurante"><img loading="lazy" src="https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=600&q=65&auto=format&fit=crop" alt=""><div class="t"><h3>Bar e restaurante</h3><p>Música na semana ou no fim de semana.</p></div></a>
+        <a class="cat reveal-l d1" href="#cadastro" data-tipo="contratante" data-evento="Casamento, festa e aniversário"><img loading="lazy" src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=600&q=65&auto=format&fit=crop" alt=""><div class="t"><h3>Casamento, festa e aniversário</h3><p>Cerimônia, recepção, comemoração.</p></div></a>
+        <a class="cat reveal-l d2" href="#cadastro" data-tipo="contratante" data-evento="Empresa e evento"><img loading="lazy" src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600&q=65&auto=format&fit=crop" alt=""><div class="t"><h3>Empresa e evento</h3><p>Lançamento, confraternização, inauguração.</p></div></a>
+        <a class="cat reveal-l d3" href="#cadastro" data-tipo="contratante" data-evento="Teatro e cultura"><img loading="lazy" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=65&auto=format&fit=crop" alt=""><div class="t"><h3>Teatro e cultura</h3><p>Espetáculo, sarau, projeto cultural.</p></div></a>
+        <a class="cat reveal-l d4" href="#cadastro" data-tipo="contratante" data-evento="Praça, rua e feira"><img loading="lazy" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=65&auto=format&fit=crop" alt=""><div class="t"><h3>Praça, rua e feira</h3><p>Música aberta ao público.</p></div></a>
       </div>
     </div>
   </section>
@@ -313,7 +332,41 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
       <span class="eyebrow reveal">Apoie</span>
       <h2 id="t-apoie" class="reveal d1">Vista a camiseta</h2>
       <p class="sub reveal d1">Camiseta preta com <strong>procuro MÚSICOS</strong> bem grande na frente, e nas costas um QR code que leva ao seu perfil. Em breve na loja, com tamanhos e preço médio. Também pensamos em caneca.</p>
-      <p class="nota reveal d1">Quer uma? <a href="#contato">Deixe seu contato</a> que a gente avisa quando a loja abrir.</p>
+      <p class="nota reveal d1">Quer uma? <a href="#cadastro" data-tipo="contratante" data-evento="Camiseta">Deixe seu contato</a> que a gente avisa quando a loja abrir.</p>
+    </div>
+  </section>
+  <section id="cadastro" aria-labelledby="t-cad">
+    <div class="wrap">
+      <span class="eyebrow reveal">Cadastro</span>
+      <h2 id="t-cad" class="reveal d1">Conta pra gente quem você é</h2>
+      <p class="sub reveal d1">Leva um minuto. A gente lê tudo e responde.</p>
+      <form id="form" class="form reveal d1" novalidate>
+        <div class="abas" role="radiogroup" aria-label="Eu sou">
+          <label><input type="radio" name="tipo" value="musico" checked> <span>Sou músico ou banda</span></label>
+          <label><input type="radio" name="tipo" value="contratante"> <span>Procuro música ou professor</span></label>
+        </div>
+        <div class="campos">
+          <label>Nome <input name="nome" required autocomplete="name"></label>
+          <label>Cidade <input name="cidade" required autocomplete="address-level2" placeholder="Ourinhos, São Carlos..."></label>
+          <label class="larga">WhatsApp ou e-mail <input name="contato" required></label>
+          <fieldset class="so-musico">
+            <label>Instrumento(s) <input name="instrumentos" placeholder="voz, violão, sax..."></label>
+            <label>Estilo(s) <input name="estilos" placeholder="MPB, jazz, sertanejo, rock..."></label>
+            <label>Formação <select name="formacao"><option value="">Escolha</option><option>Solo</option><option>Duo</option><option>Trio</option><option>Banda</option><option>Dou aula</option></select></label>
+            <label>Link de vídeo ou áudio <input name="link" type="url" placeholder="YouTube, Instagram, Spotify..."></label>
+          </fieldset>
+          <fieldset class="so-contratante" hidden>
+            <label>O que você procura <select name="evento"><option value="">Escolha</option><option>Bar e restaurante</option><option>Casamento, festa e aniversário</option><option>Empresa e evento</option><option>Teatro e cultura</option><option>Praça, rua e feira</option><option>Aula / professor</option><option>Camiseta</option><option>Outro</option></select></label>
+            <label>Data (se tiver) <input name="data" type="date"></label>
+            <label>Quanto pretende investir (opcional) <input name="orcamento" placeholder="ex.: R$ 800"></label>
+          </fieldset>
+          <label class="larga">Mensagem <textarea name="mensagem" rows="3" placeholder="Conta um pouco mais"></textarea></label>
+          <label class="armadilha" aria-hidden="true">Não preencha <input name="site_url" tabindex="-1" autocomplete="off"></label>
+          <label class="larga check"><input type="checkbox" name="ok18" required> Tenho 18 anos ou mais e aceito que a cooperativa use esses dados só para falar comigo.</label>
+        </div>
+        <button class="btn" type="submit"><span>Enviar</span></button>
+        <p class="aviso" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 </main>
@@ -371,6 +424,36 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     ents.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
   },{threshold:.14,rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){io.observe(e)});
+})();
+/* Formulário: grava na planilha via Google Apps Script (forms/apps-script.gs). Cole a URL /exec da implantação abaixo. */
+var FORM_URL='';
+(function(){
+  var f=document.getElementById('form'); if(!f) return;
+  var aviso=f.querySelector('.aviso');
+  function modo(t){
+    f.querySelectorAll('input[name=tipo]').forEach(function(r){r.checked=(r.value===t)});
+    f.querySelector('.so-musico').hidden=(t!=='musico');
+    f.querySelector('.so-contratante').hidden=(t!=='contratante');
+  }
+  f.addEventListener('change',function(e){ if(e.target.name==='tipo') modo(e.target.value); });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[data-tipo]'); if(!a) return;
+    modo(a.dataset.tipo);
+    if(a.dataset.evento){ f.elements.evento.value=a.dataset.evento; }
+  });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var obrig=['nome','cidade','contato'];
+    for(var i=0;i<obrig.length;i++){
+      if(!f.elements[obrig[i]].value.trim()){ aviso.textContent='Preencha nome, cidade e contato.'; f.elements[obrig[i]].focus(); return; }
+    }
+    if(!f.elements.ok18.checked){ aviso.textContent='Marque a caixa dos 18 anos para enviar.'; return; }
+    if(!FORM_URL){ aviso.textContent='O envio ainda está sendo ligado. Volte em breve!'; return; }
+    aviso.textContent='Enviando...';
+    fetch(FORM_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(function(){
+      aviso.textContent='Recebido! A gente responde logo.'; f.reset(); modo('musico');
+    }).catch(function(){ aviso.textContent='Não deu para enviar agora. Tenta de novo daqui a pouco.'; });
+  });
 })();
 /* Spotlight que segue o mouse nos botões e painéis */
 document.addEventListener('pointermove',function(e){
