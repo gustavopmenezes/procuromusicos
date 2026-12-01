@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1200&q=70&auto=format&fit=crop">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g fill='%23111'><path d='M8.6 3.2L19 5v3L8.6 6.2z'/><rect x='7.4' y='4' width='1.3' height='13'/><rect x='17.7' y='6' width='1.3' height='11.5'/><ellipse cx='5.7' cy='17.4' rx='2.7' ry='2.1'/><ellipse cx='16' cy='18.5' rx='2.7' ry='2.1'/></g></svg>">
-<!-- Fotos: Unsplash (uso livre). Citação: Victor Wooten, The Music Lesson (uso educativo, fair use). Vídeo: FoolishFrankie / YouTube. -->
+<!-- Fotos: Unsplash (uso livre). Citação curta com atribuição ao autor e livro (Victor Wooten, The Music Lesson). Vídeo: canal FoolishFrankie / YouTube. -->
 <style>
 :root{
   --nome:"procuromusicos.org";
@@ -81,6 +81,7 @@ h1{font-size:clamp(2.3rem,7.5vw,4.1rem);line-height:1.03;letter-spacing:-.035em;
 .escolha::after{background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 62%)}
 .cat::after{background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--texto) 16%,transparent),transparent 65%)}
 .btn:hover::after,.escolha:hover::after,.cat:hover::after{opacity:1}
+.btn>span{position:relative;z-index:2}
 
 section{padding:4rem 0;border-top:1px solid var(--linha)}
 h2{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 .5rem;text-wrap:balance}
@@ -124,7 +125,9 @@ ul.pontos{margin:0;padding-left:1.2rem}ul.pontos li{margin:.4rem 0}
 .banda .frase{position:absolute;inset:0;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.2))}
 .banda blockquote{color:#fff;margin:0;max-width:46ch}
 .banda blockquote p{font-size:clamp(1.7rem,4.6vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.14;margin:0 0 .7rem;text-wrap:balance}
-.banda cite{font-style:normal;color:rgba(255,255,255,.82);font-size:.98rem;line-height:1.5;display:block}
+.banda .pt{color:rgba(255,255,255,.86);font-weight:600;font-size:1.02rem;margin:0 0 .7rem}
+.banda .pt span{font-weight:400;opacity:.65;font-size:.9rem}
+.banda cite{font-style:normal;color:rgba(255,255,255,.82);font-size:.95rem;line-height:1.5;display:block}
 .booklink{display:inline-flex;vertical-align:middle;margin-left:.2rem;color:inherit}
 
 /* Vídeo */
@@ -198,8 +201,8 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
       <h1>Mais palco para quem toca.<br>Mais música, mais vida.</h1>
       <p class="lead">A gente junta os músicos daqui para tocar mais e se apoiar. Procura música ao vivo? Tem gente boa logo ali.</p>
       <div class="ctas">
-        <a class="btn" href="#musico">Sou músico</a>
-        <a class="btn sec" href="#procura">Procuro música</a>
+        <a class="btn" href="#musico"><span>Sou músico</span></a>
+        <a class="btn sec" href="#procura"><span>Procuro música</span></a>
       </div>
     </div>
     <a class="scrolldown" href="#musico" aria-label="Rolar para ver mais"><span>veja mais</span><span aria-hidden="true">↓</span></a>
@@ -230,7 +233,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
                 <li>Morar ou tocar na região.</li>
                 <li>Mandar nome, cidade, instrumento e um link de vídeo ou áudio. Maiores de 18 anos.</li>
               </ul>
-              <p style="margin-top:.9rem"><a class="btn" href="#contato">Quero entrar</a></p>
+              <p style="margin-top:.9rem"><a class="btn" href="#contato"><span>Quero entrar</span></a></p>
             </div>
           </div>
         </div>
@@ -244,8 +247,9 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
   <div class="banda">
     <img loading="lazy" src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=2000&q=70&auto=format&fit=crop" alt="Banda tocando ao vivo">
     <div class="frase"><div class="wrap"><blockquote>
-      <p>“Never lose the groove in order to find a note.”</p>
-      <cite>Victor Wooten. <em>The Music Lesson: A Spiritual Search for Growing Through Music</em>, 2008 <a class="booklink" href="https://www.amazon.com.br/s?k=The+Music+Lesson+Victor+Wooten" target="_blank" rel="noopener" aria-label="Ver o livro na Amazon (link externo)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a><br>“Nunca perca o groove para achar uma nota.”</cite>
+      <p lang="en">“Never lose the groove in order to find a note.”</p>
+      <p class="pt">Nunca perca o groove para achar uma nota. <span>(tradução livre)</span></p>
+      <cite>Victor Wooten. <em>The Music Lesson: A Spiritual Search for Growing Through Music</em>, 2008 <a class="booklink" href="https://www.amazon.com.br/s?k=The+Music+Lesson+Victor+Wooten" target="_blank" rel="noopener" aria-label="Ver o livro na Amazon (link externo)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></cite>
     </blockquote></div></div>
   </div>
 
