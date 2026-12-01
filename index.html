@@ -60,8 +60,13 @@ h1{font-size:clamp(2.3rem,7.5vw,4.1rem);line-height:1.03;letter-spacing:-.035em;
 .lead{font-size:clamp(1.1rem,2.6vw,1.3rem);line-height:1.55;color:rgba(255,255,255,.92);max-width:48rem;margin:0 0 2rem}
 .ctas{display:flex;flex-wrap:wrap;gap:.7rem}
 .btn{display:inline-block;background:var(--marca);color:var(--marca-texto);padding:.85rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:var(--sombra);border:1px solid transparent}
-.btn:hover{filter:brightness(.92)}
+.btn:hover{filter:brightness(.95);border-color:color-mix(in srgb,var(--marca-texto) 55%,transparent)}
 .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);box-shadow:none}
+.btn.sec:hover{border-color:#fff}
+/* Spotlight: brilho seguindo o mouse + borda no hover */
+.btn,.escolha,.cat{position:relative;overflow:hidden}
+.btn::after,.escolha::after,.cat::after{content:"";position:absolute;inset:0;background:radial-gradient(150px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:1}
+.btn:hover::after,.escolha:hover::after,.cat:hover::after{opacity:1}
 
 section{padding:4rem 0;border-top:1px solid var(--linha)}
 h2{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 .5rem;text-wrap:balance}
@@ -73,14 +78,15 @@ p{margin:0 0 1rem}
 /* Eu sou */
 .sou{display:grid;gap:1.2rem;grid-template-columns:1fr 1fr}
 .escolha{position:relative;display:block;border-radius:var(--raio);overflow:hidden;min-height:260px;color:#fff;text-decoration:none;border:1px solid var(--linha);box-shadow:var(--sombra)}
-.escolha img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.62)}
-.escolha .c{position:relative;padding:1.6rem;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px}
+.escolha img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.62);transition:filter .5s ease}
+.escolha .c{position:relative;z-index:2;padding:1.6rem;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px}
 .escolha h3{font-size:1.5rem;margin:0 0 .25rem}
 .escolha span{color:rgba(255,255,255,.88);font-size:.98rem}
-.escolha:hover img{filter:grayscale(1) contrast(1.08) brightness(.5)}
+.escolha:hover img,.escolha:focus-visible img{filter:grayscale(0) contrast(1) brightness(.6)}
 
 .split{display:grid;gap:2.5rem;grid-template-columns:1fr 1.1fr;align-items:center}
-.split .im img{border-radius:var(--raio);box-shadow:var(--sombra);width:100%;aspect-ratio:3/4;object-fit:cover;max-height:620px;filter:grayscale(1) contrast(1.04)}
+.split .im img{border-radius:var(--raio);box-shadow:var(--sombra);width:100%;aspect-ratio:3/4;object-fit:cover;max-height:620px;filter:grayscale(1) contrast(1.04);transition:filter .5s ease}
+.split .im img:hover{filter:none}
 .grade{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr))}
 .card{background:var(--surface);border:1px solid var(--linha);border-radius:var(--raio);padding:1.3rem;box-shadow:var(--sombra)}
 .card p{color:var(--suave);margin:0;font-size:.97rem}
@@ -92,10 +98,11 @@ ul.pontos{margin:0;padding-left:1.2rem}ul.pontos li{margin:.4rem 0}
 /* Categorias contratante (imagens + stagger) */
 .cats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}
 .cat{display:block;text-decoration:none;color:var(--texto);background:var(--surface);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra)}
-.cat img{width:100%;height:150px;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-.cat .t{padding:1rem 1.1rem}
+.cat img{width:100%;height:150px;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s ease}
+.cat .t{position:relative;z-index:2;padding:1rem 1.1rem}
 .cat h3{margin:0 0 .25rem}.cat p{color:var(--suave);margin:0;font-size:.95rem}
-.cat:hover{transform:translateY(-3px);transition:transform .2s}
+.cat:hover{transform:translateY(-3px);transition:transform .2s;border-color:var(--texto)}
+.cat:hover img,.cat:focus-visible img{filter:none}
 
 /* Banda / citação */
 .banda{width:100vw;margin-left:calc(50% - 50vw);position:relative;overflow:hidden;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
@@ -248,12 +255,12 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
   <section id="bastidores" aria-labelledby="t-bast">
     <div class="wrap">
       <span class="eyebrow reveal">Bastidores</span>
-      <h2 id="t-bast" class="reveal d1">Como uma banda de gig funciona de verdade</h2>
-      <p class="sub reveal d1">O Evan (FoolishFrankie) mostra os bastidores das bandas de casamento e a correria de agenda. É mais ou menos a lógica que a cooperativa quer organizar aqui na região.</p>
+      <h2 id="t-bast" class="reveal d1">Como uma banda de gig funciona nos EUA</h2>
+      <p class="sub reveal d1">O Evan (FoolishFrankie) mostra os bastidores das bandas de casamento e a correria de agenda.</p>
       <div class="video reveal d1">
-        <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/eKCZjfZpV7Y" title="Why wedding bands don't need to rehearse — FoolishFrankie" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/eKCZjfZpV7Y?cc_load_policy=1&cc_lang_pref=pt-BR&hl=pt-BR" title="Why wedding bands don't need to rehearse — FoolishFrankie" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
-      <p class="nota reveal d1" style="margin-top:.9rem">Vídeo: <a href="https://www.youtube.com/@FoolishFrankie" target="_blank" rel="noopener">FoolishFrankie</a> no YouTube.</p>
+      <p class="nota reveal d1" style="margin-top:.9rem">Vídeo: <a href="https://www.youtube.com/@FoolishFrankie" target="_blank" rel="noopener">FoolishFrankie</a> no YouTube. Legenda ligada; se não vier em português, toque na engrenagem → Legendas → Traduzir automaticamente → Português.</p>
     </div>
   </section>
 
@@ -288,7 +295,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
   <section id="proposito" aria-labelledby="t-prop">
     <div class="wrap">
       <span class="eyebrow reveal">Propósito</span>
-      <h2 id="t-prop" class="reveal d1">Um think tank para a música da cidade</h2>
+      <h2 id="t-prop" class="reveal d1">Um think tank<sup>*</sup> para a música da cidade</h2>
       <p class="sub reveal d1">Nenhum músico bom merece ficar triste no quarto, ensaiando sozinho, quando podia estar tocando em público. A cooperativa existe para mudar isso — juntando todo mundo em torno do que importa: tocar.</p>
       <div class="grade">
         <div class="card reveal"><h3>Pesquisas de opinião</h3><p>Ouvir público e músicos para decidir com base em dados.</p></div>
@@ -296,6 +303,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
         <div class="card reveal d2"><h3>Jams e encontros</h3><p>Tirar o músico de casa e levar para tocar junto, em público.</p></div>
         <div class="card reveal d3"><h3>Romper barreiras</h3><p>Com dados e métodos lean e ágeis, derrubar o que impede a música de virar cultura local — catalisar e acelerar.</p></div>
       </div>
+      <p class="nota reveal d1" style="margin-top:1.3rem"><strong>*</strong> think tank: um grupo que junta gente para pensar junto, testar ideias com método e dados, e transformar o lugar — aqui, com e para os músicos.</p>
     </div>
   </section>
 
@@ -363,6 +371,13 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
   },{threshold:.14,rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){io.observe(e)});
 })();
+/* Spotlight que segue o mouse nos botões e painéis */
+document.addEventListener('pointermove',function(e){
+  var t=e.target.closest('.btn,.escolha,.cat'); if(!t) return;
+  var r=t.getBoundingClientRect();
+  t.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+  t.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+},{passive:true});
 </script>
 </body>
 </html>
