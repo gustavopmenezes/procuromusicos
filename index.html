@@ -50,11 +50,20 @@ nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem
 nav a{color:var(--suave);text-decoration:none;font-size:.95rem}
 nav a:hover{color:var(--texto);text-decoration:underline}
 
-.hero{position:relative;color:#fff;overflow:hidden;border-bottom:1px solid var(--linha);min-height:min(84vh,700px);display:flex;align-items:center}
-.hero .bg{position:absolute;inset:0;background:#000 url("https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=2000&q=72") center/cover no-repeat;filter:grayscale(1) contrast(1.05);transform:scale(1.04)}
-.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.72) 48%,rgba(0,0,0,.35) 100%)}
-.hero .wrap{position:relative;padding:4.5rem 1.15rem}
+.hero{position:relative;color:#fff;overflow:hidden;border-bottom:1px solid var(--linha);min-height:88vh;display:flex;align-items:center;text-align:center}
+.hero .bg{position:absolute;inset:0;background:#000 url("https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=2000&q=72") center/cover no-repeat;filter:grayscale(1) contrast(1.05);transform:scale(1.04)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.6) 45%,rgba(0,0,0,.82) 100%)}
+.hero .wrap{position:relative;padding:4.5rem 1.15rem;margin:0 auto}
 .hero .eyebrow{color:#d4d4d4}
+.hero h1,.hero .lead{margin-left:auto;margin-right:auto}
+.hero .ctas{justify-content:center;gap:1rem;margin-top:1.4rem}
+.hero .ctas .btn{font-size:clamp(1.05rem,3.2vw,1.5rem);padding:1.1rem 2.4rem;animation:nudge 2.6s ease-in-out infinite}
+.hero .ctas .btn:nth-child(2){animation-delay:.35s}
+.hero .ctas .btn:hover{animation-play-state:paused;transform:scale(1.06);filter:brightness(1)}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.scrolldown{position:absolute;left:50%;bottom:1.2rem;transform:translateX(-50%);color:rgba(255,255,255,.82);text-decoration:none;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.15rem;animation:nudge 2s ease-in-out infinite}
+.scrolldown span:last-child{font-size:1.2rem}
+@media (prefers-reduced-motion:reduce){.hero .ctas .btn,.scrolldown{animation:none}}
 .selo{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.25rem .85rem;margin-bottom:1.2rem}
 h1{font-size:clamp(2.3rem,7.5vw,4.1rem);line-height:1.03;letter-spacing:-.035em;margin:0 0 1.15rem;max-width:16ch;text-wrap:balance}
 .lead{font-size:clamp(1.1rem,2.6vw,1.3rem);line-height:1.55;color:rgba(255,255,255,.92);max-width:48rem;margin:0 0 2rem}
@@ -106,11 +115,12 @@ ul.pontos{margin:0;padding-left:1.2rem}ul.pontos li{margin:.4rem 0}
 
 /* Banda / citação */
 .banda{width:100vw;margin-left:calc(50% - 50vw);position:relative;overflow:hidden;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
-.banda img{width:100%;height:clamp(260px,44vw,480px);object-fit:cover;display:block;filter:grayscale(1) contrast(1.05) brightness(.75)}
-.banda .frase{position:absolute;inset:0;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.25))}
-.banda blockquote{color:#fff;margin:0;max-width:30ch}
-.banda blockquote p{font-size:clamp(1.4rem,3.8vw,2.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.18;margin:0 0 .6rem;text-wrap:balance}
-.banda cite{font-style:normal;color:rgba(255,255,255,.8);font-size:.95rem}
+.banda img{width:100%;height:clamp(380px,58vw,640px);object-fit:cover;display:block;filter:grayscale(1) contrast(1.05) brightness(.72)}
+.banda .frase{position:absolute;inset:0;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.2))}
+.banda blockquote{color:#fff;margin:0;max-width:46ch}
+.banda blockquote p{font-size:clamp(1.7rem,4.6vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.14;margin:0 0 .7rem;text-wrap:balance}
+.banda cite{font-style:normal;color:rgba(255,255,255,.82);font-size:.98rem;line-height:1.5;display:block}
+.booklink{display:inline-flex;vertical-align:middle;margin-left:.2rem;color:inherit}
 
 /* Vídeo */
 .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);box-shadow:var(--sombra);background:#000}
@@ -154,7 +164,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#" aria-label="procuromusicos.org — início">
+    <a class="logo" href="#" aria-label="procuromusicos.org, início">
       <svg class="mark" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M8.6 3.2 L19 5 V8 L8.6 6.2 Z"/>
         <rect x="7.4" y="4" width="1.3" height="13"/>
@@ -166,7 +176,6 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     </a>
     <nav aria-label="Principal">
       <ul>
-        <li><a href="#sou">Eu sou</a></li>
         <li><a href="#musico">Músico</a></li>
         <li><a href="#procura">Contratante</a></li>
         <li><a href="#proposito">Propósito</a></li>
@@ -180,33 +189,16 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
   <div class="hero">
     <div class="bg" aria-hidden="true"></div>
     <div class="wrap">
-      <span class="selo">♪ Cooperativa de músicos · Ourinhos · São Carlos · região</span>
-      <h1>Mais palco para quem toca. Mais música, mais vida.</h1>
-      <p class="lead">A <strong class="nome"></strong> é uma cooperativa que reúne os músicos da região para tocar mais, com apoio em formação e produção sonora e preço justo — simplificando, para quem procura música ao vivo, achar o som certo pertinho de casa.</p>
+      <span class="selo">♪ Cooperativa de músicos · Ourinhos, São Carlos e região</span>
+      <h1>Mais palco para quem toca.<br>Mais música, mais vida.</h1>
+      <p class="lead">A gente junta os músicos daqui para tocar mais e se apoiar. Procura música ao vivo? Tem gente boa logo ali. Você é…</p>
       <div class="ctas">
-        <a class="btn" href="#musico">Sou músico, quero entrar</a>
-        <a class="btn sec" href="#procura">Procuro música ao vivo</a>
+        <a class="btn" href="#musico">Sou músico</a>
+        <a class="btn sec" href="#procura">Procuro música</a>
       </div>
     </div>
+    <a class="scrolldown" href="#musico" aria-label="Rolar para ver mais"><span>veja mais</span><span aria-hidden="true">↓</span></a>
   </div>
-
-  <section id="sou" aria-labelledby="t-sou">
-    <div class="wrap">
-      <span class="eyebrow reveal">Comece por aqui</span>
-      <h2 id="t-sou" class="reveal d1">Eu sou…</h2>
-      <p class="sub reveal d1">Escolha o seu lado — o resto abre a partir daí.</p>
-      <div class="sou">
-        <a class="escolha reveal-l" href="#musico">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1000&q=70" alt="" onerror="this.style.display='none'">
-          <span class="c"><h3>Músico ou banda</h3><span>Quero tocar mais, me formar e fazer parte →</span></span>
-        </a>
-        <a class="escolha reveal-l d1" href="#procura">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1000&q=70" alt="" onerror="this.style.display='none'">
-          <span class="c"><h3>Procuro música</h3><span>Tenho um evento, bar, festa, data →</span></span>
-        </a>
-      </div>
-    </div>
-  </section>
 
   <section id="musico" aria-labelledby="t-musico">
     <div class="wrap">
@@ -214,7 +206,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
         <div>
           <a class="eyebrow reveal" href="#musico">Para quem toca:</a>
           <h2 id="t-musico" class="reveal d1">Toque mais. E decida junto.</h2>
-          <p class="sub reveal d1">Tem muito músico bom que toca pouco em público. Na cooperativa a força é coletiva: mais palco, mais gigs, apoio em formação e produção sonora, preço que se respeita — e você com voz nas decisões. E quanto mais a gente dá, mais recebe: quem toca em público ganha alunos, e a plataforma também ajuda a achar professores.</p>
+          <p class="sub reveal d1">Tem muito músico bom que toca pouco em público. Na cooperativa a força é coletiva: mais palco, mais gigs, apoio em formação e produção sonora, preço que se respeita, e você com voz nas decisões. E quanto mais a gente dá, mais recebe: quem toca em público ganha alunos, e a plataforma também ajuda a achar professores.</p>
           <div class="chips reveal d1"><span>Por estilo</span><span>Por instrumento</span><span>Solo ou banda</span><span>Aulas</span></div>
           <div class="duas">
             <div class="card reveal d2">
@@ -238,7 +230,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
           </div>
         </div>
         <div class="im reveal d1">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1100&q=72" alt="Músicos tocando ao vivo" onerror="this.closest('.im').style.display='none'">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1100&q=72" alt="Microfone de palco" style="transform:scaleX(-1)" onerror="this.closest('.im').style.display='none'">
         </div>
       </div>
     </div>
@@ -248,7 +240,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     <img loading="lazy" src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=2000&q=70" alt="Banda tocando ao vivo">
     <div class="frase"><div class="wrap"><blockquote>
       <p>“Never lose the groove in order to find a note.”</p>
-      <cite>— Victor Wooten, <em>The Music Lesson</em> · “Nunca perca o groove para achar uma nota.”</cite>
+      <cite>Victor Wooten. <em>The Music Lesson: A Spiritual Search for Growing Through Music</em>, 2008 <a class="booklink" href="https://www.amazon.com.br/s?k=The+Music+Lesson+Victor+Wooten" target="_blank" rel="noopener" aria-label="Ver o livro na Amazon (link externo)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a><br>“Nunca perca o groove para achar uma nota.”</cite>
     </blockquote></div></div>
   </div>
 
@@ -258,7 +250,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
       <h2 id="t-bast" class="reveal d1">Como uma banda de gig funciona nos EUA</h2>
       <p class="sub reveal d1">O Evan (FoolishFrankie) mostra os bastidores das bandas de casamento e a correria de agenda.</p>
       <div class="video reveal d1">
-        <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/eKCZjfZpV7Y?cc_load_policy=1&cc_lang_pref=pt-BR&hl=pt-BR" title="Why wedding bands don't need to rehearse — FoolishFrankie" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/eKCZjfZpV7Y?cc_load_policy=1&cc_lang_pref=pt-BR&hl=pt-BR" title="Why wedding bands don't need to rehearse (FoolishFrankie)" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
       <p class="nota reveal d1" style="margin-top:.9rem">Vídeo: <a href="https://www.youtube.com/@FoolishFrankie" target="_blank" rel="noopener">FoolishFrankie</a> no YouTube. Legenda ligada; se não vier em português, toque na engrenagem → Legendas → Traduzir automaticamente → Português.</p>
     </div>
@@ -268,13 +260,13 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     <div class="wrap">
       <a class="eyebrow reveal" href="#procura">Para quem contrata:</a>
       <h2 id="t-procura" class="reveal d1"><a href="#contato">Diga pra nós o que você procura →</a></h2>
-      <p class="sub reveal d1">Tem um bar, uma festa, um evento, uma data? Diga para o mundo que a sua demanda existe — conte pra gente, que os músicos da região vão querer saber.</p>
+      <p class="sub reveal d1">Tem um bar, uma festa, um evento, uma data? Diga para o mundo que a sua demanda existe. Conta pra gente, que os músicos da região vão querer saber.</p>
       <div class="cats">
-        <a class="cat reveal-l" href="#contato"><img loading="lazy" src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600&q=65" alt=""><div class="t"><h3>Bar e restaurante</h3><p>Música na semana ou no fim de semana.</p></div></a>
-        <a class="cat reveal-l d1" href="#contato"><img loading="lazy" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=65" alt=""><div class="t"><h3>Casamento, festa e aniversário</h3><p>Cerimônia, recepção, comemoração.</p></div></a>
+        <a class="cat reveal-l" href="#contato"><img loading="lazy" src="https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=600&q=65" alt=""><div class="t"><h3>Bar e restaurante</h3><p>Música na semana ou no fim de semana.</p></div></a>
+        <a class="cat reveal-l d1" href="#contato"><img loading="lazy" src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=600&q=65" alt=""><div class="t"><h3>Casamento, festa e aniversário</h3><p>Cerimônia, recepção, comemoração.</p></div></a>
         <a class="cat reveal-l d2" href="#contato"><img loading="lazy" src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600&q=65" alt=""><div class="t"><h3>Empresa e evento</h3><p>Lançamento, confraternização, inauguração.</p></div></a>
         <a class="cat reveal-l d3" href="#contato"><img loading="lazy" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=65" alt=""><div class="t"><h3>Teatro e cultura</h3><p>Espetáculo, sarau, projeto cultural.</p></div></a>
-        <a class="cat reveal-l d4" href="#contato"><img loading="lazy" src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600&q=65" alt=""><div class="t"><h3>Praça, rua e feira</h3><p>Música aberta ao público.</p></div></a>
+        <a class="cat reveal-l d4" href="#contato"><img loading="lazy" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=65" alt=""><div class="t"><h3>Praça, rua e feira</h3><p>Música aberta ao público.</p></div></a>
       </div>
     </div>
   </section>
@@ -296,14 +288,14 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     <div class="wrap">
       <span class="eyebrow reveal">Propósito</span>
       <h2 id="t-prop" class="reveal d1">Um think tank<sup>*</sup> para a música da cidade</h2>
-      <p class="sub reveal d1">Nenhum músico bom merece ficar triste no quarto, ensaiando sozinho, quando podia estar tocando em público. A cooperativa existe para mudar isso — juntando todo mundo em torno do que importa: tocar.</p>
+      <p class="sub reveal d1">Nenhum músico bom merece ficar triste no quarto, ensaiando sozinho, quando podia estar tocando em público. A cooperativa existe para mudar isso, juntando todo mundo em torno do que importa: tocar.</p>
       <div class="grade">
         <div class="card reveal"><h3>Pesquisas de opinião</h3><p>Ouvir público e músicos para decidir com base em dados.</p></div>
         <div class="card reveal d1"><h3>Novas venues</h3><p>Identificar e abrir novos espaços para música ao vivo.</p></div>
         <div class="card reveal d2"><h3>Jams e encontros</h3><p>Tirar o músico de casa e levar para tocar junto, em público.</p></div>
-        <div class="card reveal d3"><h3>Romper barreiras</h3><p>Com dados e métodos lean e ágeis, derrubar o que impede a música de virar cultura local — catalisar e acelerar.</p></div>
+        <div class="card reveal d3"><h3>Romper barreiras</h3><p>Com dados e métodos lean e ágeis, derrubar o que impede a música de virar cultura local. Catalisar e acelerar.</p></div>
       </div>
-      <p class="nota reveal d1" style="margin-top:1.3rem"><strong>*</strong> think tank: um grupo que junta gente para pensar junto, testar ideias com método e dados, e transformar o lugar — aqui, com e para os músicos.</p>
+      <p class="nota reveal d1" style="margin-top:1.3rem"><strong>*</strong> think tank: um grupo que junta gente para pensar junto, testar ideias com método e dados, e transformar o lugar. Aqui, com e para os músicos.</p>
     </div>
   </section>
 
