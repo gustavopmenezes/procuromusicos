@@ -68,7 +68,11 @@ nav a:hover{color:var(--texto);text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.hero .ctas .btn,.scrolldown{animation:none}}
 .selo{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.25rem .85rem;margin-bottom:1.2rem}
 h1{font-size:clamp(2.3rem,7.5vw,4.1rem);line-height:1.03;letter-spacing:-.035em;margin:0 0 1.15rem;max-width:16ch;text-wrap:balance}
-.lead{font-size:clamp(1.1rem,2.6vw,1.3rem);line-height:1.55;color:rgba(255,255,255,.92);max-width:48rem;margin:0 0 2rem}
+.lead{font-size:clamp(1.1rem,2.6vw,1.3rem);line-height:1.55;color:rgba(255,255,255,.92);max-width:48rem;margin:0 0 2rem;text-wrap:balance}
+.hero .lead span{display:inline}
+.hero h1{max-width:none}.hero h1 span{display:block}
+@media (min-width:700px){.hero h1 span{white-space:nowrap}}
+@media (min-width:700px){.hero .lead{max-width:none}.hero .lead span{display:block}.hero .lead span+span{display:inline}}
 .ctas{display:flex;flex-wrap:wrap;gap:.7rem}
 .btn{display:inline-block;background:var(--marca);color:var(--marca-texto);padding:.85rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:var(--sombra);border:1px solid transparent}
 .btn:hover{filter:brightness(.95);border-color:color-mix(in srgb,var(--marca-texto) 55%,transparent)}
@@ -244,8 +248,8 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     <div class="bg" aria-hidden="true"></div>
     <div class="wrap">
       <span class="selo">♪ Cooperativa de músicos · Ourinhos, São Carlos e região</span>
-      <h1>Mais palco para quem toca.<br>Mais música, mais vida.</h1>
-      <p class="lead">A gente junta os músicos e contratantes daqui pra tocar mais e se apoiar. Você está procurando levar música ao vivo? Tem gente certa pra ajudar por aqui!</p>
+      <h1><span>Mais palco para quem toca.</span> <span>Mais música, mais vida.</span></h1>
+      <p class="lead"><span>A gente junta os músicos e contratantes daqui pra tocar mais e se apoiar.</span> <span>Você está procurando levar música ao vivo?</span> <span>Tem gente certa pra ajudar por aqui!</span></p>
       <div class="ctas">
         <a class="btn" href="#musico"><span>Sou músico</span></a>
         <a class="btn sec" href="#procura"><span>Procuro música</span></a>
