@@ -53,7 +53,9 @@ nav a{color:var(--suave);text-decoration:none;font-size:.95rem}
 nav a:hover{color:var(--texto);text-decoration:underline}
 
 .hero{position:relative;color:#fff;overflow:hidden;border-bottom:1px solid var(--linha);min-height:88vh;display:flex;align-items:center;text-align:center}
-.hero .bg{position:absolute;inset:0;background:#000 url("https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=2000&q=72&auto=format&fit=crop") center/cover no-repeat;filter:grayscale(1) contrast(1.05);transform:scale(1.04)}
+.hero .bg{position:absolute;inset:0;background:#000 url("https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=2000&q=72&auto=format&fit=crop") center/cover no-repeat;filter:grayscale(1) contrast(1.05);transform:scale(1.04);transition:filter .6s ease}
+.hero:has(.ctas .btn:not(.sec):is(:hover,:focus-visible)) .bg{filter:grayscale(1) sepia(.7) hue-rotate(75deg) saturate(1.8) contrast(1.05)}
+.hero:has(.ctas .btn.sec:is(:hover,:focus-visible)) .bg{filter:contrast(1.05) saturate(1.15)}
 .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.6) 45%,rgba(0,0,0,.82) 100%)}
 .hero .wrap{position:relative;padding:4.5rem 1.15rem;margin:0 auto}
 .hero .eyebrow{color:#d4d4d4}
