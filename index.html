@@ -137,6 +137,18 @@ ul.pontos{margin:0;padding-left:1.2rem}ul.pontos li{margin:.4rem 0}
 .booklink{display:inline-flex;vertical-align:middle;margin-left:.2rem;color:inherit}
 
 /* Vídeo */
+.sorteio{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:1.4rem;align-items:center;margin:0 0 1.4rem;padding:1.2rem;border:1px solid var(--linha);border-radius:var(--raio);background:var(--destaque)}
+.sorteio .globo{width:100%;height:auto;color:var(--texto,currentColor)}
+.sorteio .gira{transform-origin:110px 100px;animation:gira 3.2s linear infinite}
+.sorteio .bolas circle{fill:var(--marca)}.sorteio .bolas text{fill:var(--marca-texto)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.sorteio .rot{font-weight:700;margin:0 0 .5rem}
+.sorteio .nomes{list-style:none;margin:0 0 .7rem;padding:0;display:flex;flex-wrap:wrap;gap:.45rem;min-height:5.6rem;align-content:flex-start}
+.sorteio .nomes li{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .8rem;border-radius:999px;background:var(--marca);color:var(--marca-texto);font-weight:600;font-size:.95rem;animation:sai .5s ease-out}
+.sorteio .nomes li b{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--marca-texto);color:var(--marca);font-size:.8rem}
+@keyframes sai{from{opacity:0;transform:translateY(-14px) scale(.6)}to{opacity:1;transform:none}}
+@media (max-width:560px){.sorteio{grid-template-columns:1fr;justify-items:center;text-align:center}.sorteio .globo{max-width:170px}.sorteio .nomes{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.sorteio .gira,.sorteio .nomes li{animation:none}}
 .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);box-shadow:var(--sombra);background:#000}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
@@ -301,16 +313,41 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     <img loading="lazy" src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=2000&q=70&auto=format&fit=crop" alt="Banda tocando ao vivo">
     <div class="frase"><div class="wrap"><blockquote>
       <p lang="en">“Never lose the groove in order to find a note.”</p>
-      <p class="pt">Nunca perca o groove para achar uma nota. <span>(tradução livre)</span></p>
-      <cite>Victor Wooten. <em>The Music Lesson: A Spiritual Search for Growing Through Music</em>, 2008 <a class="booklink" href="https://www.amazon.com.br/s?k=The+Music+Lesson+Victor+Wooten" target="_blank" rel="noopener" aria-label="Ver o livro na Amazon (link externo)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></cite>
+      <p class="pt">Nunca perca o <em lang="en">groove</em> (a levada) para achar uma nota. <span>(tradução livre)</span></p>
+      <cite>Victor Wooten. <em lang="en">The Music Lesson: A Spiritual Search for Growing Through Music</em> (A lição de música: uma busca espiritual para crescer pela música), 2008 <a class="booklink" href="https://www.amazon.com.br/s?k=The+Music+Lesson+Victor+Wooten" target="_blank" rel="noopener" aria-label="Ver o livro na Amazon (link externo)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></cite>
     </blockquote></div></div>
   </div>
 
   <section id="bastidores" aria-labelledby="t-bast">
     <div class="wrap">
       <span class="eyebrow reveal">Bastidores</span>
-      <h2 id="t-bast" class="reveal d1">Como uma banda de gig funciona nos EUA</h2>
-      <p class="sub reveal d1">O saxofonista Evan (FoolishFrankie) mostra como banda de casamento nos EUA consegue tocar sem ensaio: uma lista grande de músicos, um produtor que monta a formação de cada data, um repertório que todo mundo sabe e muita conversa antes da festa. <a class="mais" href="https://procuromusicos.github.io/blog/2026/12/por-que-banda-de-casamento-nao-ensaia/">Leia mais no blog</a></p>
+      <h2 id="t-bast" class="reveal d1">Como funciona nos EUA uma banda de <em lang="en">gig</em> (show avulso, contratado por data)</h2>
+      <p class="sub reveal d1">O saxofonista Evan (FoolishFrankie) mostra como banda de casamento nos EUA consegue tocar sem ensaio. A banda tem uma lista grande de músicos, o <em lang="en">roster</em> (elenco). Para cada data, um produtor escala quem vai tocar, todo mundo sabe o mesmo repertório e se conversa muito antes da festa. <a class="mais" href="https://procuromusicos.github.io/blog/2026/12/por-que-banda-de-casamento-nao-ensaia/">Leia mais no blog</a></p>
+      <figure class="sorteio reveal d1" aria-label="Ilustração: um globo de bingo sorteando, do roster, os músicos de cada data">
+        <svg class="globo" viewBox="0 0 220 230" aria-hidden="true">
+          <g class="gira">
+            <circle cx="110" cy="100" r="78" fill="none" stroke="currentColor" stroke-width="3"/>
+            <ellipse cx="110" cy="100" rx="78" ry="26" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/>
+            <ellipse cx="110" cy="100" rx="78" ry="56" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/>
+            <ellipse cx="110" cy="100" rx="26" ry="78" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/>
+            <ellipse cx="110" cy="100" rx="56" ry="78" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/>
+            <g class="bolas" font-size="15" text-anchor="middle" dominant-baseline="central">
+              <circle cx="82" cy="128" r="14"/><text x="82" y="128">♪</text>
+              <circle cx="112" cy="140" r="14"/><text x="112" y="140">♫</text>
+              <circle cx="140" cy="124" r="14"/><text x="140" y="124">♪</text>
+              <circle cx="98" cy="108" r="14"/><text x="98" y="108">♬</text>
+              <circle cx="128" cy="98" r="14"/><text x="128" y="98">♩</text>
+            </g>
+          </g>
+          <path d="M110 178v22M70 222h80M110 200l-30 22M110 200l30 22" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M186 100h22v16" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div class="saiu">
+          <p class="rot">Saiu do <em lang="en">roster</em> (elenco):</p>
+          <ol class="nomes" aria-live="off"></ol>
+          <figcaption class="nota">Ilustrativo. Na vida real não é sorteio: o produtor escala quem está livre na data e combina tudo antes.</figcaption>
+        </div>
+      </figure>
       <div class="video reveal d1">
         <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/eKCZjfZpV7Y?cc_load_policy=1&cc_lang_pref=pt-BR&hl=pt-BR" title="Why wedding bands don't need to rehearse (FoolishFrankie)" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
@@ -340,7 +377,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
       <ol class="passos">
         <li class="reveal"><h3>Cadastro</h3><p>Músicos e contratantes deixam o contato.</p></li>
         <li class="reveal d1"><h3>Reunião da cooperativa</h3><p>Os músicos definem juntos as regras, os preços de referência e os combinados.</p></li>
-        <li class="reveal d2"><h3>Gigs e vaquinha</h3><p>Pedidos chegam e a cooperativa encaminha. Dá até para agendar show antecipado: as pessoas demonstram interesse, fecham um grupo, fazem a vaquinha e o artista vem.</p></li>
+        <li class="reveal d2"><h3>Shows e vaquinha</h3><p>Pedidos chegam e a cooperativa encaminha. Dá até para agendar show antecipado: as pessoas demonstram interesse, fecham um grupo, fazem a vaquinha e o artista vem.</p></li>
         <li class="reveal d3"><h3>Formalização</h3><p>Registro da cooperativa e CNPJ, assim que se mostrar necessário.</p></li>
       </ol>
     </div>
@@ -349,15 +386,15 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
   <section id="proposito" aria-labelledby="t-prop">
     <div class="wrap">
       <span class="eyebrow reveal">Propósito</span>
-      <h2 id="t-prop" class="reveal d1">Uma think tank<sup>*</sup> para a música da cidade</h2>
+      <h2 id="t-prop" class="reveal d1">Uma <span lang="en">think tank</span><sup>*</sup> para a música da cidade</h2>
       <p class="sub reveal d1">Nenhum músico bom merece ficar triste no quarto, ensaiando sozinho, quando podia estar tocando em público. A cooperativa existe para mudar isso, juntando todo mundo em torno do que importa: tocar.</p>
       <div class="grade">
         <div class="card reveal"><h3>Pesquisas de opinião</h3><p>Ouvir público e músicos para decidir com base em dados.</p></div>
-        <div class="card reveal d1"><h3>Novas venues</h3><p>Identificar e abrir novos espaços para música ao vivo.</p></div>
-        <div class="card reveal d2"><h3>Jams e encontros</h3><p>Tirar o músico de casa e levar para tocar junto, em público.</p></div>
-        <div class="card reveal d3"><h3>Romper barreiras</h3><p>Com dados e métodos lean e ágeis, derrubar o que impede a música de virar cultura local. Catalisar e acelerar.</p></div>
+        <div class="card reveal d1"><h3>Novos palcos</h3><p>Identificar e abrir novos espaços para música ao vivo.</p></div>
+        <div class="card reveal d2"><h3>Canjas e encontros</h3><p>Tirar o músico de casa e levar para tocar junto, em público.</p></div>
+        <div class="card reveal d3"><h3>Romper barreiras</h3><p>Com dados e métodos enxutos e ágeis, derrubar o que impede a música de virar cultura local. Catalisar e acelerar.</p></div>
       </div>
-      <p class="nota reveal d1" style="margin-top:1.3rem"><strong>*</strong> think tank: um grupo que junta gente para pensar junto, testar ideias com método e dados, e transformar o lugar. Aqui, com e para os músicos.</p>
+      <p class="nota reveal d1" style="margin-top:1.3rem"><strong>*</strong> <span lang="en">think tank</span> (laboratório de ideias): um grupo que junta gente para pensar junto, testar ideias com método e dados, e transformar o lugar. Aqui, com e para os músicos.</p>
     </div>
   </section>
 
@@ -533,6 +570,24 @@ document.addEventListener('pointermove',function(e){
   t.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
   t.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
 },{passive:true});
+/* Globo de bingo: vai "sorteando" músicos do roster (ilustrativo) */
+(function(){
+  var ol=document.querySelector('.sorteio .nomes'); if(!ol) return;
+  var roster=['Ana · sax','Beto · bateria','Carla · voz','Dudu · baixo','Elis · teclado','Fábio · guitarra','Gabi · trompete','Hugo · violão','Iara · voz','João · percussão','Lia · violino','Marcos · trombone'];
+  var i=0, n=0, reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sai(){
+    if(n===5){ ol.innerHTML=''; n=0; }
+    var li=document.createElement('li'); n++;
+    li.innerHTML='<b>'+n+'</b>'+roster[i%roster.length]; i++;
+    ol.appendChild(li);
+  }
+  if(reduz){ for(var k=0;k<5;k++) sai(); return; }
+  var t=null;
+  new IntersectionObserver(function(es){
+    if(es[0].isIntersecting){ if(!t){ sai(); t=setInterval(sai,1700); } }
+    else { clearInterval(t); t=null; }
+  }).observe(ol);
+})();
 </script>
 </body>
 </html>
