@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="procuromusicos.org">
-<meta property="og:description" content="Uma cooperativa de músicos: para quem procura música ao vivo e para músicos que querem tocar mais e se organizar juntos.">
+<meta property="og:description" content="Uma cooperativa de músicos: mais palco para quem toca, e música ao vivo fácil de achar para quem procura.">
 <meta property="og:url" content="https://procuromusicos.org/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1200&q=70">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,13 +20,13 @@
   --nome:"procuromusicos.org";
   --bg:#faf7f4; --surface:#ffffff; --texto:#1b1613; --suave:#5c5450;
   --linha:#e7ded7; --marca:#b4471f; --marca2:#8a3b12; --marca-texto:#ffffff; --destaque:#f7ece6;
-  --raio:14px; --max:64rem; --sombra:0 1px 2px rgba(0,0,0,.05),0 8px 24px -16px rgba(0,0,0,.22);
+  --raio:16px; --max:66rem; --sombra:0 1px 2px rgba(0,0,0,.05),0 12px 32px -18px rgba(0,0,0,.25);
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#100c0a; --surface:#1a1512; --texto:#f0ebe7; --suave:#a89f98;
-    --linha:#2c2420; --marca:#f0a072; --marca2:#e98c54; --marca-texto:#2a1206; --destaque:#241812;
-    --sombra:0 1px 2px rgba(0,0,0,.4),0 10px 30px -18px rgba(0,0,0,.7);
+    --bg:#100c0a; --surface:#1a1512; --texto:#f0ebe7; --suave:#aba29b;
+    --linha:#2c2420; --marca:#f0a072; --marca2:#ec9666; --marca-texto:#2a1206; --destaque:#241812;
+    --sombra:0 1px 2px rgba(0,0,0,.4),0 14px 36px -20px rgba(0,0,0,.75);
   }
 }
 *{box-sizing:border-box}
@@ -37,12 +37,13 @@ img{max-width:100%;display:block}
 .nome::before{content:var(--nome)}
 a{color:var(--marca2)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--marca);outline-offset:3px;border-radius:4px}
-.pular{position:absolute;left:-999px;top:0;background:var(--marca);color:var(--marca-texto);padding:.6rem 1rem;z-index:20}
+.pular{position:absolute;left:-999px;top:0;background:var(--marca);color:var(--marca-texto);padding:.6rem 1rem;z-index:30}
 .pular:focus{left:1rem;top:1rem}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 1.15rem}
+.eyebrow{display:block;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--marca2);margin:0 0 .55rem}
 
 /* Cabeçalho */
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
 header .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;padding:.85rem 1.15rem}
 .logo{font-weight:800;font-size:1.2rem;letter-spacing:-.02em;color:var(--texto);text-decoration:none;display:inline-flex;align-items:center;gap:.55rem}
 .logo .mark{color:var(--marca);flex:0 0 auto}
@@ -50,61 +51,70 @@ nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem
 nav a{color:var(--suave);text-decoration:none;font-size:.95rem}
 nav a:hover{color:var(--texto);text-decoration:underline}
 
-/* Hero com imagem */
-.hero{position:relative;color:#fff;overflow:hidden;border-bottom:1px solid var(--linha)}
-.hero .bg{position:absolute;inset:0;background:#2a1206 url("https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1600&q=70") center/cover no-repeat}
-.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(20,8,3,.92) 0%,rgba(20,8,3,.72) 42%,rgba(20,8,3,.35) 100%)}
-.hero .wrap{position:relative;padding:4.5rem 1.15rem 4rem}
-.selo{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.02em;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.2rem .8rem;margin-bottom:1.1rem}
-h1{font-size:clamp(2.1rem,7vw,3.4rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 1rem;max-width:20ch;text-wrap:balance}
-.lead{font-size:1.15rem;line-height:1.55;color:rgba(255,255,255,.92);max-width:44rem;margin:0 0 1.75rem}
-.ctas{display:flex;flex-wrap:wrap;gap:.6rem}
-.btn{display:inline-block;background:var(--marca);color:var(--marca-texto);padding:.8rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:var(--sombra)}
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;border-bottom:1px solid var(--linha);min-height:min(82vh,680px);display:flex;align-items:center}
+.hero .bg{position:absolute;inset:0;background:#2a1206 url("https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=2000&q=72") center/cover no-repeat;transform:scale(1.04)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,7,2,.94) 0%,rgba(18,7,2,.74) 46%,rgba(18,7,2,.3) 100%)}
+.hero .wrap{position:relative;padding:4.5rem 1.15rem}
+.hero .eyebrow{color:#f3b48f}
+.selo{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.25rem .85rem;margin-bottom:1.2rem}
+h1{font-size:clamp(2.3rem,7.5vw,4rem);line-height:1.04;letter-spacing:-.035em;margin:0 0 1.15rem;max-width:16ch;text-wrap:balance}
+.lead{font-size:clamp(1.1rem,2.6vw,1.3rem);line-height:1.55;color:rgba(255,255,255,.93);max-width:46rem;margin:0 0 2rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;background:var(--marca);color:var(--marca-texto);padding:.85rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:var(--sombra)}
 .btn:hover{filter:brightness(1.08)}
-.btn.sec{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.45);box-shadow:none}
+.btn.sec{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.5);box-shadow:none}
 
-section{padding:3.25rem 0;border-top:1px solid var(--linha)}
-section:first-of-type{border-top:0}
-h2{font-size:clamp(1.5rem,4.5vw,2rem);letter-spacing:-.02em;margin:0 0 .4rem;text-wrap:balance}
-.sub{color:var(--suave);max-width:46rem;margin:0 0 1.6rem}
-h3{font-size:1.05rem;margin:0 0 .4rem}
+section{padding:4rem 0;border-top:1px solid var(--linha)}
+h2{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 .5rem;text-wrap:balance}
+.sub{color:var(--suave);font-size:1.08rem;max-width:48rem;margin:0 0 1.9rem}
+h3{font-size:1.1rem;margin:0 0 .45rem}
 p{margin:0 0 1rem}
 
-.split{display:grid;gap:2rem;grid-template-columns:1.1fr .9fr;align-items:center}
-.split img{border-radius:var(--raio);box-shadow:var(--sombra);width:100%;aspect-ratio:4/3;object-fit:cover}
-.grade{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr))}
-.card{background:var(--surface);border:1px solid var(--linha);border-radius:var(--raio);padding:1.2rem 1.2rem;box-shadow:var(--sombra)}
+.split{display:grid;gap:2.5rem;grid-template-columns:1fr 1.15fr;align-items:center}
+.split .im img{border-radius:var(--raio);box-shadow:var(--sombra);width:100%;aspect-ratio:3/4;object-fit:cover;max-height:620px}
+.grade{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr))}
+.card{background:var(--surface);border:1px solid var(--linha);border-radius:var(--raio);padding:1.3rem 1.3rem;box-shadow:var(--sombra)}
 .card p{color:var(--suave);margin:0;font-size:.97rem}
-.card .ico{font-size:1.5rem;line-height:1;margin-bottom:.5rem}
+.card .ico{font-size:1.7rem;line-height:1;margin-bottom:.55rem}
 ul.pontos{margin:0;padding-left:1.2rem}
-ul.pontos li{margin:.35rem 0}
+ul.pontos li{margin:.4rem 0}
 .duas{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
 
+/* Faixa de fotos largas */
+.banda{width:100vw;margin-left:calc(50% - 50vw);position:relative;overflow:hidden;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.banda img{width:100%;height:clamp(240px,42vw,460px);object-fit:cover;display:block}
+.banda .frase{position:absolute;inset:0;display:flex;align-items:center;background:linear-gradient(90deg,rgba(18,7,2,.78),rgba(18,7,2,.25))}
+.banda .frase p{color:#fff;font-size:clamp(1.4rem,4vw,2.3rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;max-width:22ch;margin:0;text-wrap:balance}
+
 ol.passos{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr))}
-ol.passos li{counter-increment:p;background:var(--surface);border:1px solid var(--linha);border-radius:var(--raio);padding:1.2rem;box-shadow:var(--sombra)}
-ol.passos li::before{content:counter(p);display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--marca);color:var(--marca-texto);font-weight:800;margin-bottom:.6rem}
+ol.passos li{counter-increment:p;background:var(--surface);border:1px solid var(--linha);border-radius:var(--raio);padding:1.3rem;box-shadow:var(--sombra)}
+ol.passos li::before{content:counter(p);display:inline-grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--marca);color:var(--marca-texto);font-weight:800;margin-bottom:.65rem}
 ol.passos p{color:var(--suave);margin:0;font-size:.97rem}
 
-.faixa{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.5rem}
-.faixa img{border-radius:10px;aspect-ratio:1/1;object-fit:cover;width:100%}
 .cidades{list-style:none;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.5rem}
-.cidades li{background:var(--destaque);border:1px solid var(--linha);border-radius:999px;padding:.35rem 1rem;font-size:.95rem}
+.cidades li{background:var(--destaque);border:1px solid var(--linha);border-radius:999px;padding:.4rem 1.05rem;font-size:.95rem;font-weight:600}
 .nota{color:var(--suave);font-size:.93rem}
-
 .redes{display:flex;flex-wrap:wrap;gap:.5rem}
-.redes span{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;color:var(--suave);background:var(--surface);border:1px solid var(--linha);border-radius:999px;padding:.3rem .85rem}
+.redes span{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;color:var(--suave);background:var(--surface);border:1px solid var(--linha);border-radius:999px;padding:.35rem .9rem}
 .contato dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.2rem}
 .contato dt{color:var(--suave)}
-.contato dd{margin:0;overflow-wrap:anywhere;font-weight:600}
-footer{border-top:1px solid var(--linha);padding:2rem 0 2.75rem;color:var(--suave);font-size:.9rem}
+.contato dd{margin:0;overflow-wrap:anywhere;font-weight:700;font-size:1.05rem}
+footer{border-top:1px solid var(--linha);padding:2.2rem 0 3rem;color:var(--suave);font-size:.9rem}
 footer p{margin:0 0 .35rem}
 
-@media (max-width:760px){.split{grid-template-columns:1fr}.split .im{order:-1}}
-@media (max-width:480px){.hero .wrap{padding:3.25rem 1.15rem}.faixa{grid-template-columns:repeat(2,1fr)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Animação ao rolar (só com JS; sem JS o conteúdo aparece normal) */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.65,.2,1),transform .7s cubic-bezier(.2,.65,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.09s}.reveal.d2{transition-delay:.18s}.reveal.d3{transition-delay:.27s}
+
+@media (max-width:760px){.split{grid-template-columns:1fr;gap:1.75rem}.split .im{order:-1}.split .im img{aspect-ratio:16/10;max-height:340px}}
+@media (max-width:480px){.hero{min-height:auto}.hero .wrap{padding:3.5rem 1.15rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.hero .bg{transform:none}}
 </style>
 </head>
 <body>
+<script>document.documentElement.className+=' js';</script>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header>
@@ -135,9 +145,9 @@ footer p{margin:0 0 .35rem}
   <div class="hero">
     <div class="bg" aria-hidden="true"></div>
     <div class="wrap">
-      <span class="selo">♪ Cooperativa de músicos</span>
-      <h1>A cooperativa de músicos da região.</h1>
-      <p class="lead">A <strong class="nome"></strong> é uma cooperativa de músicos: a gente se organiza junto para tocar mais e com preço justo, e deixa fácil para quem procura música ao vivo encontrar os músicos certos, perto de casa.</p>
+      <span class="selo">♪ Cooperativa de músicos · Ourinhos · São Carlos · região</span>
+      <h1>Mais palco para quem toca. Mais música para quem ouve.</h1>
+      <p class="lead">A <strong class="nome"></strong> é uma cooperativa que reúne os músicos da região para tocar mais, com preço justo e tudo combinado — e deixa simples, para quem procura música ao vivo, achar o som certo pertinho de casa.</p>
       <div class="ctas">
         <a class="btn" href="#musico">Sou músico, quero entrar</a>
         <a class="btn sec" href="#procura">Procuro música ao vivo</a>
@@ -149,19 +159,20 @@ footer p{margin:0 0 .35rem}
     <div class="wrap">
       <div class="split">
         <div>
-          <h2 id="t-musico">É músico? Entre para a cooperativa</h2>
-          <p class="sub">Tem muito músico bom que toca pouco em público. Juntos é diferente: mais palco, mais trabalho, e menos cada um se virando sozinho. Na cooperativa, quem toca decide.</p>
+          <span class="eyebrow reveal">Para quem toca</span>
+          <h2 id="t-musico" class="reveal d1">Toque mais. E decida junto.</h2>
+          <p class="sub reveal d1">Tem muito músico bom que toca pouco em público. Na cooperativa é diferente: a força é coletiva. Mais palco, mais trabalho, preço que se respeita — e você com voz nas decisões.</p>
           <div class="duas">
-            <div class="card">
+            <div class="card reveal d2">
               <h3>O que a cooperativa faz</h3>
               <ul class="pontos">
                 <li>Divulga os músicos e reúne os pedidos de show num lugar só.</li>
                 <li>Combina preços de referência justos para a região.</li>
-                <li>Contrata e emite nota pela cooperativa, para o músico não se preocupar.</li>
+                <li>Contrata e emite nota pela cooperativa, para você só pensar na música.</li>
                 <li>Decide tudo em conjunto: um cooperado, um voto.</li>
               </ul>
             </div>
-            <div class="card">
+            <div class="card reveal d3">
               <h3>Para entrar</h3>
               <ul class="pontos">
                 <li>Tocar ou cantar, em qualquer estilo, solo ou em grupo.</li>
@@ -171,61 +182,65 @@ footer p{margin:0 0 .35rem}
             </div>
           </div>
         </div>
-        <div class="im">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=900&q=70" alt="Músico tocando saxofone" onerror="this.closest('.im').style.display='none'">
+        <div class="im reveal d1">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1100&q=72" alt="Músico tocando saxofone" onerror="this.closest('.im').style.display='none'">
         </div>
       </div>
     </div>
   </section>
 
+  <div class="banda" aria-hidden="false">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=2000&q=70" alt="Banda tocando ao vivo para o público">
+    <div class="frase"><div class="wrap"><p>A boa música mora aqui do lado. Falta só juntar todo mundo.</p></div></div>
+  </div>
+
   <section id="procura" aria-labelledby="t-procura">
     <div class="wrap">
-      <h2 id="t-procura">Procura música ao vivo?</h2>
-      <p class="sub">Conte o que você precisa e a cooperativa indica os músicos certos, com preço combinado e tudo no lugar.</p>
+      <span class="eyebrow reveal">Para quem contrata</span>
+      <h2 id="t-procura" class="reveal d1">Diga pra nós o que você procura.</h2>
+      <p class="sub reveal d1">Tem um bar, uma festa, um evento, uma data? Diga para o mundo que a sua demanda existe — conte pra gente, que os músicos da região vão querer saber.</p>
       <div class="grade">
-        <article class="card"><div class="ico" aria-hidden="true">🍺</div><h3>Bar e restaurante</h3><p>Música na semana ou no fim de semana.</p></article>
-        <article class="card"><div class="ico" aria-hidden="true">💍</div><h3>Casamento e festa</h3><p>Cerimônia, recepção, aniversário.</p></article>
-        <article class="card"><div class="ico" aria-hidden="true">🏢</div><h3>Empresa e evento</h3><p>Lançamento, confraternização, feira.</p></article>
-        <article class="card"><div class="ico" aria-hidden="true">🌳</div><h3>Praça e rua</h3><p>Música aberta ao público, que é onde a gente quer chegar.</p></article>
-      </div>
-      <div class="faixa" aria-hidden="true">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=400&q=60" alt="" onerror="this.style.display='none'">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=400&q=60" alt="" onerror="this.style.display='none'">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=400&q=60" alt="" onerror="this.style.display='none'">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=60" alt="" onerror="this.style.display='none'">
+        <article class="card reveal"><div class="ico" aria-hidden="true">🍺</div><h3>Bar e restaurante</h3><p>Música na semana ou no fim de semana.</p></article>
+        <article class="card reveal d1"><div class="ico" aria-hidden="true">💍</div><h3>Casamento, festa e aniversário</h3><p>Cerimônia, recepção, comemoração.</p></article>
+        <article class="card reveal d2"><div class="ico" aria-hidden="true">🏢</div><h3>Empresa e evento</h3><p>Lançamento, confraternização, inauguração.</p></article>
+        <article class="card reveal"><div class="ico" aria-hidden="true">🎭</div><h3>Teatro e cultura</h3><p>Espetáculo, sarau, projeto cultural.</p></article>
+        <article class="card reveal d1"><div class="ico" aria-hidden="true">🎪</div><h3>Praça, rua e feira</h3><p>Música aberta ao público, que é onde a gente quer chegar.</p></article>
       </div>
     </div>
   </section>
 
   <section id="ideia" aria-labelledby="t-ideia">
     <div class="wrap">
-      <h2 id="t-ideia">Como funciona</h2>
+      <span class="eyebrow reveal">O caminho</span>
+      <h2 id="t-ideia" class="reveal d1">Como funciona</h2>
       <ol class="passos">
-        <li><h3>Cadastro</h3><p>Músicos e contratantes deixam o contato.</p></li>
-        <li><h3>Reunião da cooperativa</h3><p>Os músicos definem juntos as regras, os preços de referência e os combinados.</p></li>
-        <li><h3>Shows</h3><p>A cooperativa recebe os pedidos e encaminha para os músicos da cidade, com tudo combinado.</p></li>
-        <li><h3>Formalização</h3><p>Registro da cooperativa e CNPJ, assim que se mostrar necessário.</p></li>
+        <li class="reveal"><h3>Cadastro</h3><p>Músicos e contratantes deixam o contato.</p></li>
+        <li class="reveal d1"><h3>Reunião da cooperativa</h3><p>Os músicos definem juntos as regras, os preços de referência e os combinados.</p></li>
+        <li class="reveal d2"><h3>Shows</h3><p>A cooperativa recebe os pedidos e encaminha para os músicos da cidade, com tudo combinado.</p></li>
+        <li class="reveal d3"><h3>Formalização</h3><p>Registro da cooperativa e CNPJ, assim que se mostrar necessário.</p></li>
       </ol>
     </div>
   </section>
 
   <section id="onde" aria-labelledby="t-onde">
     <div class="wrap">
-      <h2 id="t-onde">Onde começamos</h2>
-      <ul class="cidades">
+      <span class="eyebrow reveal">Onde</span>
+      <h2 id="t-onde" class="reveal d1">Começando pela nossa região</h2>
+      <ul class="cidades reveal d1">
         <li>Ourinhos-SP</li>
         <li>São Carlos-SP</li>
         <li>e a região</li>
       </ul>
-      <p class="nota">É de onde a gente é. Outra cidade? Fale com a gente mesmo assim.</p>
+      <p class="nota reveal d1">É de onde a gente é. Outra cidade? Fale com a gente mesmo assim.</p>
     </div>
   </section>
 
   <section id="redes" aria-labelledby="t-redes">
     <div class="wrap">
-      <h2 id="t-redes">Redes</h2>
-      <p class="sub">Estamos montando as redes da cooperativa. Em breve aqui:</p>
-      <div class="redes">
+      <span class="eyebrow reveal">Redes</span>
+      <h2 id="t-redes" class="reveal d1">Acompanhe a cooperativa</h2>
+      <p class="sub reveal d1">Estamos montando as redes. Em breve aqui:</p>
+      <div class="redes reveal d1">
         <span>Instagram · em breve</span>
         <span>Facebook · em breve</span>
         <span>Twitter / X · em breve</span>
@@ -238,15 +253,17 @@ footer p{margin:0 0 .35rem}
 
   <section id="privacidade" aria-labelledby="t-priv">
     <div class="wrap">
-      <h2 id="t-priv">Privacidade</h2>
-      <p class="nota">Este site não usa cookies nem ferramentas de análise. Os dados que você mandar (nome, cidade, contato e links) servem só para a cooperativa falar com você e encaminhar pedidos de show; não passamos para terceiros sem o seu aval. Envie só se tiver 18 anos ou mais. Para pedir correção ou exclusão, escreva para o e-mail abaixo.</p>
+      <span class="eyebrow reveal">Privacidade</span>
+      <h2 id="t-priv" class="reveal d1" style="font-size:clamp(1.3rem,4vw,1.7rem)">Seus dados</h2>
+      <p class="nota reveal d1">Este site não usa cookies nem ferramentas de análise. Os dados que você mandar (nome, cidade, contato e links) servem só para a cooperativa falar com você e encaminhar pedidos de show; não passamos para terceiros sem o seu aval. Envie só se tiver 18 anos ou mais. Para pedir correção ou exclusão, escreva para o e-mail abaixo.</p>
     </div>
   </section>
 
   <section id="contato" class="contato" aria-labelledby="t-contato">
     <div class="wrap">
-      <h2 id="t-contato">Contato</h2>
-      <dl>
+      <span class="eyebrow reveal">Contato</span>
+      <h2 id="t-contato" class="reveal d1">Fale com a gente</h2>
+      <dl class="reveal d1">
         <dt>E-mail</dt><dd>[E-MAIL]</dd>
         <dt>WhatsApp</dt><dd>[WHATSAPP]</dd>
       </dl>
@@ -261,5 +278,17 @@ footer p{margin:0 0 .35rem}
   </div>
 </footer>
 
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(e){e.classList.add('in')});return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>
