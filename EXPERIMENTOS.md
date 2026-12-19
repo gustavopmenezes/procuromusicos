@@ -63,6 +63,8 @@ Ries conta o caso da **IMVU**, a startup de avatares 3D que ele cofundou em 2004
 | home-onde | B | selo só "♪ Cooperativa de músicos"; seta "onde tem?"; seção nova logo depois do hero: tela de computador "consultando" + mapa com os lugares e o valor de referência, na cidade estimada da pessoa (trocável no título), pedindo para compartilhar a localização (Gustavo, 14/12/2026) | 14/12/2026 | `exp/home-onde/B` | **ativa (100%)** |
 | banda-cor | A | faixa da citação do Wooten em preto e branco | 01/12/2026 | `exp/banda-cor/A` | guardada |
 | banda-cor | B | a faixa ganha tom roxo-rosa ao chegar na tela ou com o mouse em cima, e a palavra *groove* acende em rosa (Gustavo, 19/12/2026) | 19/12/2026 | `exp/banda-cor/B` | **ativa (100%)** |
+| cadastro | A | formulário em cartão branco no fundo da página, abas em pílula "Sou músico ou banda / Procuro música ou professor", título "Conta pra gente quem você é" | 01/12/2026 | `exp/cadastro/A` | guardada (o HTML mudou um pouco: campos opcionais agora ficam em "Contar mais") |
+| cadastro | B | "Entre na lista de espera": fundo igual ao da capa, seção do tamanho da tela (cabe em 100vh no notebook), cartão em destaque com cantos redondos, abas de verdade "Quero tocar / Preciso contratar", campos opcionais escondidos em "Contar mais", botão Enviar com avião de papel que voa ao enviar e vira um ✓, contador real da lista (lido da planilha; escondido enquanto o Apps Script não estiver implantado) (Gustavo, 19/12/2026) | 19/12/2026 | `exp/cadastro/B` | **ativa (100%)** |
 
 ### Hipóteses por experimento
 
@@ -84,6 +86,8 @@ Ries conta o caso da **IMVU**, a startup de avatares 3D que ele cofundou em 2004
 - A ordem das seções (contratante primeiro contra músico primeiro).
 
 - **banda-cor.** Uma cor que só aparece ali (roxo-rosa, num site todo preto e branco) segura o olho na citação e faz a pessoa parar para ler.
+
+- **cadastro.** Um formulário que parece curto (5 campos à vista, o resto opcional) e que ocupa a tela inteira, com o mesmo clima da capa, converte mais do que um cartão comprido no fim da página. "Lista de espera" com número real de pessoas dá prova social sem inventar nada.
 
 ## Resultados
 
