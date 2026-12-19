@@ -61,6 +61,8 @@ Ries conta o caso da **IMVU**, a startup de avatares 3D que ele cofundou em 2004
 | home-lead | C | subtítulo só: "A gente junta os músicos e **os** contratantes pra **fazer mais som** e se apoiar." Sem a pergunta e sem "Tem gente certa pra ajudar por aqui!" (o terceiro trecho virou parte do experimento) (Gustavo, 19/12/2026) | 19/12/2026 | `exp/home-lead/C` | **ativa (100%)** |
 | home-onde | A | selo "♪ Cooperativa de músicos · Ourinhos, São Carlos e região", seta "veja mais" para a seção do músico, sem mapa | 01/12/2026 | `exp/home-onde/A` | guardada |
 | home-onde | B | selo só "♪ Cooperativa de músicos"; seta "onde tem?"; seção nova logo depois do hero: tela de computador "consultando" + mapa com os lugares e o valor de referência, na cidade estimada da pessoa (trocável no título), pedindo para compartilhar a localização (Gustavo, 14/12/2026) | 14/12/2026 | `exp/home-onde/B` | **ativa (100%)** |
+| banda-cor | A | faixa da citação do Wooten em preto e branco | 01/12/2026 | `exp/banda-cor/A` | guardada |
+| banda-cor | B | a faixa ganha tom roxo-rosa ao chegar na tela ou com o mouse em cima, e a palavra *groove* acende em rosa (Gustavo, 19/12/2026) | 19/12/2026 | `exp/banda-cor/B` | **ativa (100%)** |
 
 ### Hipóteses por experimento
 
@@ -80,6 +82,8 @@ Ries conta o caso da **IMVU**, a startup de avatares 3D que ele cofundou em 2004
 - As abas do cadastro ("Sou músico ou banda" / "Procuro música ou professor") alinhadas ao texto da variante ativa.
 - O título do hero (o subtítulo já virou o experimento home-lead).
 - A ordem das seções (contratante primeiro contra músico primeiro).
+
+- **banda-cor.** Uma cor que só aparece ali (roxo-rosa, num site todo preto e branco) segura o olho na citação e faz a pessoa parar para ler.
 
 ## Resultados
 

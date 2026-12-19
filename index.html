@@ -145,6 +145,13 @@ ul.pontos{margin:0;padding-left:1.2rem}ul.pontos li{margin:.4rem 0}
 .banda .pt{color:rgba(255,255,255,.86);font-weight:600;font-size:1.02rem;margin:0 0 .7rem}
 .banda .pt span{font-weight:400;opacity:.65;font-size:.9rem}
 .banda cite{font-style:normal;color:rgba(255,255,255,.82);font-size:.95rem;line-height:1.5;display:block}
+/* Experimento banda-cor B: ao chegar na tela (ou passar o mouse) a foto ganha um tom roxo-rosa e o "groove" acende */
+.banda::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#5b21b6 0%,#a21caf 48%,#ec4899 100%);mix-blend-mode:color;opacity:0;transition:opacity 1.2s ease}
+.banda .frase{z-index:1}
+.banda .g{transition:color 1s ease,text-shadow 1s ease}
+.banda[data-exp-var="B"].viva::after,.banda[data-exp-var="B"]:hover::after{opacity:.9}
+.banda[data-exp-var="B"].viva .g,.banda[data-exp-var="B"]:hover .g{color:#f9a8d4;text-shadow:0 0 28px rgba(236,72,153,.55)}
+@media (prefers-reduced-motion:reduce){.banda::after,.banda .g{transition:none}}
 .booklink{display:inline-flex;vertical-align:middle;margin-left:.2rem;color:inherit}
 
 /* Vídeo */
@@ -505,10 +512,10 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     </div>
   </section>
 
-  <div class="banda">
+  <div class="banda" data-exp="banda-cor" data-exp-var="B">
     <img loading="lazy" src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=2000&q=70&auto=format&fit=crop" alt="Banda tocando ao vivo">
     <div class="frase"><div class="wrap"><blockquote>
-      <p lang="en">“Never lose the groove in order to find a note.”</p>
+      <p lang="en">“Never lose the <span class="g">groove</span> in order to find a note.”</p>
       <p class="pt">Nunca perca o <em lang="en">groove</em>/levada pra achar uma nota. <span>(tradução livre)</span></p>
       <cite>— Victor Wooten. <em lang="en">The Music Lesson: A Spiritual Search for Growing Through Music</em> (A lição de música: uma busca espiritual para crescer pela música), 2008 <a class="booklink" href="https://www.amazon.com.br/s?k=The+Music+Lesson+Victor+Wooten" target="_blank" rel="noopener" aria-label="Ver o livro na Amazon (link externo)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></cite>
     </blockquote></div></div>
@@ -750,6 +757,7 @@ var EXPERIMENTOS={
     A:['♪ Cooperativa de músicos · Ourinhos, São Carlos e região',{t:'veja mais',href:'#musico'}],
     B:['♪ Cooperativa de músicos',{t:'onde tem?',href:'#onde'}]
   }},
+  'banda-cor':{ativa:'B',divisao:null,variantes:{A:[],B:[]}},
   'home-lead':{ativa:'C',divisao:null,variantes:{
     A:['A gente junta os músicos e contratantes daqui pra tocar mais e se apoiar.','Você está procurando levar música ao vivo?','Tem gente certa pra ajudar por aqui!'],
     B:['A gente junta os músicos e contratantes aqui pra juntos fazer mais e se apoiar.','Você também quer mais música ao vivo?','Tem gente certa pra ajudar por aqui!'],
@@ -773,6 +781,7 @@ var EXPERIMENTOS={
     }
     document.querySelectorAll('[data-exp="'+id+'"]').forEach(function(el){
       if(el.dataset.expMostra){ el.hidden=el.dataset.expMostra.split(',').indexOf(v)<0; return; }
+      if(el.hasAttribute('data-exp-var')){ el.dataset.expVar=v; return; }
       var t=x.variantes[v][+el.dataset.expI]; if(t==null) return;
       if(typeof t==='object'){ if(t.href) el.setAttribute('href',t.href); t=t.t; }
       (el.querySelector('span')||el).textContent=t;
@@ -1157,6 +1166,9 @@ var FORM_URL='';
     io2.observe(nb);
   } else { comeca(); chegou(); }
 })();
+/* Faixa da citação do Wooten: acende (classe viva) quando boa parte dela está na tela */
+(function(){ var b=document.querySelector('.banda'); if(!b||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(en){ en.forEach(function(x){ b.classList.toggle('viva',x.intersectionRatio>=.5); }); },{threshold:[0,.5,1]}).observe(b); })();
 /* Spotlight que segue o mouse nos botões e painéis */
 document.addEventListener('pointermove',function(e){
   var t=e.target.closest('.btn,.escolha,.cat'); if(!t) return;
