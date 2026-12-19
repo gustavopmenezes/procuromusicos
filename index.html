@@ -418,8 +418,8 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
       <p class="lead"><span data-exp="home-lead" data-exp-i="0">A gente junta os músicos e os contratantes pra fazer mais som e se apoiar.</span> <span data-exp="home-lead" data-exp-i="1"></span> <span data-exp="home-lead" data-exp-i="2"></span></p>
       <div class="ctas">
         <!-- Experimento home-cta: textos de cada variante em EXPERIMENTOS (script no fim) e em EXPERIMENTOS.md -->
-        <a class="btn" href="#musico" data-exp="home-cta" data-exp-i="0"><span>Quero tocar</span></a>
-        <a class="btn sec" href="#procura" data-exp="home-cta" data-exp-i="1"><span>Preciso contratar</span></a>
+        <a class="btn" href="#musico" data-exp="home-cta" data-exp-i="0"><span>Quero tocar!</span></a>
+        <a class="btn sec" href="#procura" data-exp="home-cta" data-exp-i="1"><span>Preciso contratar!!</span></a>
       </div>
     </div>
     <a class="scrolldown" href="#onde" aria-label="Ver onde tem música ao vivo" data-exp="home-onde" data-exp-i="1"><span>onde tem?</span><span aria-hidden="true">↓</span></a>
@@ -736,11 +736,12 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
    cada visitante sorteia uma vez e fica nela (localStorage). Prévia de uma variante: ?exp=home-cta:A
    A variante vista vai junto no cadastro (campo "exp"), para contar conversão por variante na planilha. */
 var EXPERIMENTOS={
-  'home-cta':{ativa:'D',divisao:null,variantes:{
+  'home-cta':{ativa:'E',divisao:null,variantes:{
     A:['Sou músico','Procuro música'],
     B:['Quero tocar','Quero contratar'],
     C:['Quero tocar','Procuro contratar'],
-    D:['Quero tocar','Preciso contratar']
+    D:['Quero tocar','Preciso contratar'],
+    E:['Quero tocar!','Preciso contratar!!']
   }},
   'home-onde':{ativa:'B',divisao:null,variantes:{
     A:['♪ Cooperativa de músicos · Ourinhos, São Carlos e região',{t:'veja mais',href:'#musico'}],
